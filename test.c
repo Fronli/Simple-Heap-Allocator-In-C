@@ -1,18 +1,27 @@
 #include <stdio.h>
+#include <stdint.h>
+#include <stdlib.h>
+typedef struct block{
+    int free;               // Free = 1, otherwise = 0
+    size_t total;           // Size of memory, by bytes
+    struct block *next;  // Pointer to the next memory field
+} block_t;  
 
 int main(int argc, char *argv[]){
-    int arr[2] = {123, 321};
-    int *int_ptr = arr;
-    unsigned char *char_ptr = (unsigned char *) arr;
-    printf("%p\n", int_ptr);
-    printf("%p\n", char_ptr);
+    block_t *block = (block_t *) malloc(sizeof(block_t));
+    block->free = 1;
+    block->total = 5;
+    block->next = NULL;
+    void *ptr = (void *) ((char *) (block + 1) + 5);
+   
+    printf("%p\n", block);
+    printf("%p\n", ptr);
 
-    printf("\n\n");
-    int_ptr++;
-    char_ptr++;
+    // uintptr_t addr1 = (uintptr_t)block;
+    // uintptr_t addr4 = (uintptr_t)ptr;
+    // uintptr_t diff = addr4 - addr1; 
 
-    printf("%p\n", int_ptr);
-    printf("%p\n", char_ptr);
-    
+    // printf("%ld\n", diff);
+
     return 0;
 }
