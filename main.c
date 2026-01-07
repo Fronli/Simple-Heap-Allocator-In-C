@@ -10,8 +10,10 @@ typedef struct block{
 
 int main(int argc, char *argv[]){
     block_t *kocak = (block_t *) malloc(sizeof(block_t));
-    printf("%ld\n", sizeof(size_t));
-
+    size_t size = 5;
+    size -= 6;
+    printf("%d\n", (int) size);   
+    printf("%ld\n", sizeof(size));   
 
 
     return 0;
