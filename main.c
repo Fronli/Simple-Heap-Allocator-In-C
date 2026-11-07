@@ -1,20 +1,25 @@
 #include <stdio.h>
-#include <unistd.h>
-#include <stdlib.h>
-#include "Fheap_alloc.h"
-typedef struct block{
-    int isFree;               // Free = 1, otherwise = 0
-    int total;           // Size of memory, by bytes
-    struct block *next;  // Pointer to the next memory field
-} block_t;  
+#include "fh_alloc.h"
 
 int main(int argc, char *argv[]){
-    block_t *kocak = (block_t *) malloc(sizeof(block_t));
-    size_t size = 5;
-    size -= 6;
-    printf("%d\n", (int) size);   
-    printf("%ld\n", sizeof(size));   
+    int *numbers = Fmalloc(5 * sizeof *numbers);
 
+    if (numbers == NULL) {
+        return 1;
+    }
+
+    for (int i = 0; i < 5; i++) {
+        numbers[i] = (i + 1) * 10;
+    }
+
+    printf("Isi array: ");
+    for (int i = 0; i < 5; i++) {
+        printf("%d ", numbers[i]);
+    }
+    printf("\n");
+
+    Ffree(numbers);
+    numbers = NULL;
 
     return 0;
 }

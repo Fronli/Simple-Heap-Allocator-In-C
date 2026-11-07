@@ -1,8 +1,8 @@
 #include <stdio.h>
-#include <stdbool.h>
 #include <unistd.h>
+#include <stdbool.h>
 #include <stdint.h>
-// #include "Fheap_alloc.h"
+#include "fh_alloc.h"
 
 // STRUCT MEMORY METADATA
 typedef struct block{
@@ -153,25 +153,4 @@ void *Fmalloc(int size){
         printf("GK TAU ERROR APA WOY!\n");
         return NULL;
     }
-}
-
-int main(int argc, char* argv[]){
-    int *arr1 = Fmalloc(sizeof(int) * 2);
-    char *kata1 = Fmalloc(sizeof(char) * 50);
-    char *arr2 = Fmalloc(sizeof(int) * 5);
-
-    printf("\narr1: %p\n", arr1);
-    printf("kata1: %p\n", kata1);
-    printf("arr2: %p\n", arr2);
-
-    Ffree(kata1);
-
-    int *angka1 = Fmalloc(sizeof(int) * 3);
-    printf("angka1: %p\n", angka1); 
-
-    printHeap();
-
-
-
-    return 0;
 }
