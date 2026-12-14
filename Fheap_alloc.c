@@ -36,7 +36,6 @@ void *sbrkAlloc(int size){
 
     return block;
 }
-
 int searchEmpty(int size, block_t **result){
     dummy = head;
     while(dummy != NULL){
@@ -55,11 +54,9 @@ int searchEmpty(int size, block_t **result){
     //CASE 3: If there's no empty memory left
     return 0;
 }
-
 void *getLocMemField(block_t *block){
     return (void *) ((char *) (block + 1) + 1);
 }
-
 void printHeap(){
     dummy = head;
     printf("\n\n");
@@ -73,12 +70,10 @@ void printHeap(){
         printf("\n");
     }
 }
-
 void Ffree(void *ptr){
     block_t *block = (block_t *) ((char *) ptr - STRUCT_SIZE - 1);
     block->free = 1;
 }
-
 void *Fmalloc(int size){
     void *field = NULL;
     // CASE: If for First Malloc Usage

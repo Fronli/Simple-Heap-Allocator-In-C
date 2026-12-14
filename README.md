@@ -62,3 +62,6 @@ Isi array: 10 20 30 40 50
 - [ ] **Coalescing:** menambahkan penggabungan blok kosong yang bersebelahan untuk mengurangi fragmentasi.
 
 Allocator saat ini ditujukan untuk satu thread. `Ffree()` belum mengembalikan memori ke OS, dan keberhasilan demo dasar belum menjamin seluruh skenario alokasi aman.
+
+
+![Heap Allocator Architecture](./assets/malloc.webp)
